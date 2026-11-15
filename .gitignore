@@ -1,0 +1,11 @@
+.DS_Store
+.migration/
+.gitconfig.local
+.gitconfig.signing
+.zshrc.local
+.env*
+hosts.yml
+hosts.json
+*token*
+*.pem
+*.key
