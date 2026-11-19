@@ -30,8 +30,9 @@ if type brew &>/dev/null; then
    FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
 fi
 FPATH="$HOME/git/eza/completions/zsh:$FPATH"
-autoload -Uz compinit
-compinit
+fpath=(~/.grok/completions/zsh $fpath)
+# Don't call compinit here: znap (below) stubs it and runs it once at the first
+# prompt, so oh-my-zsh's call is a no-op too. Just add completion dirs to fpath.
 
 ##
 #
@@ -174,6 +175,5 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # >>> grok installer >>>
 export PATH="$HOME/.grok/bin:$PATH"
-fpath=(~/.grok/completions/zsh $fpath)
-autoload -Uz compinit && compinit -C
+# grok completions fpath moved to the top of the completion setup (see compinit note)
 # <<< grok installer <<<
