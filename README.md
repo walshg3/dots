@@ -4,17 +4,78 @@ Personal dotfiles for this Mac. Private.
 
 ## Layout
 
-`home/` mirrors `$HOME`. `./link.sh` symlinks each item into place and is safe to re-run. It skips anything that already exists as a real file or folder.
+`home/` mirrors `$HOME`. `./link.sh` symlinks each item into place and is safe to re-run. It skips anything that already exists as a real file or folder; `FORCE=1 ./link.sh` renames those to `<name>.pre-dots` and links anyway.
 
-Tracked: `.zshrc`, `.zshenv`, `.aliases`, `.gitconfig`, `.gitconfig.functions`, `.gitignore_global`, `.Brewfile`, `.hammerspoon/`, `.config/cava/config`, `.local/bin/helper`.
+`./bootstrap.sh` sets up a fresh Mac: Command Line Tools, Homebrew, the Brewfile, oh-my-zsh and its custom plugins, `link.sh`, and the sketchybar config clone.
+
+`./macos.sh` applies system preferences (Dock, Finder, keyboard, trackpad, hot corners, screenshots). `./macos.sh --check` lists settings that differ without changing anything.
+
+Tracked:
+
+- Shell: `.zshrc`, `.zshenv`, `.aliases`, `.zsh/catppuccin_*` (syntax-highlighting themes), `.config/grc.zsh`, `.config/starship.toml`, `.tmux.conf`, `.chromaterm.yml`
+- Git: `.gitconfig`, `.gitconfig.functions`, `.gitignore_global`, `.config/git/ignore`
+- Desktop: `.hammerspoon/`, `.config/aerospace/`, `.config/ghostty/config`, `.config/cmux/`, `.config/rex/init.lua`
+- Tools: `.config/nvim/` (LazyVim), `.config/btop/btop.conf`, `.config/fastfetch/config.conf`, `.config/herdr/config.toml`, `.config/lazygit/config.yml`, `.config/gh/config.yml`, `.config/cava/config`
+- Scripts: `.local/bin/helper`, `tmux-reap`, `prune-detached-tmux`, `terminal-notmux`, `notmux.command`, `color-tests/`
+- Packages: `.Brewfile` (formulae, casks, Mac App Store apps, VS Code extensions)
+
+Where a tool keeps state next to its config (herdr, lazygit, gh, btop), only the config file is linked.
+
+## New Mac runbook
+
+Create the new Mac's account with the short name `gregwalsh`: `.gitconfig` points `user.signingkey` at `/Users/gregwalsh/.ssh/signing_key.pub`.
+
+1. Sign in to iCloud and the App Store (the Brewfile installs `mas` apps).
+2. Copy the private files listed below from the old Mac.
+3. Install the tools needed to clone this private repo. GitHub has no SSH auth key for this Mac's keys (the SSH key is a signing key), so clone over HTTPS with gh:
+   ```sh
+   xcode-select --install          # wait for it to finish
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   eval "$(/opt/homebrew/bin/brew shellenv)"
+   brew install gh
+   gh auth login                   # GitHub.com, HTTPS, yes to "authenticate Git"
+   gh repo clone walshg3/dots ~/git/dots
+   ```
+4. `cd ~/git/dots && ./bootstrap.sh`. Run it before opening Ghostty, AeroSpace and the others, so they don't write default configs first. If they already did, `FORCE=1 ./link.sh`. Bootstrap moves the `~/.gitconfig` that `gh auth login` wrote to `~/.gitconfig.local`, which the tracked `.gitconfig` includes, so the gh credential helper keeps working.
+5. `./macos.sh`, then log out and back in.
+6. Open a new terminal and check that zsh starts without errors.
+7. Finish the "After bootstrap" list.
+
+## Private files to copy by hand
+
+Not in the repo on purpose. AirDrop or an encrypted disk, never a commit.
+
+- `~/.ssh/` (keys, `config`, `allowed_signers`). `.gitconfig` signs every commit with `~/.ssh/signing_key.pub`, so commits fail until this is in place. Then `chmod 700 ~/.ssh && chmod 600 ~/.ssh/id_*` (leave `.pub` files readable).
+- `~/.zshenv.local`: tokens and machine-only env, sourced by `.zshenv`.
+- `~/.config/secrets/`
+- `~/.wakatime.cfg`
+- Optional: `~/.histfile` (shell history).
+
+## After bootstrap
+
+- Grant Accessibility (and Screen Recording where asked) to AeroSpace, Hammerspoon, Raycast, sketchybar and borders. AeroSpace starts sketchybar and borders itself.
+- Raycast: export settings and data from Raycast's settings on the old Mac and import the file here.
+- Obsidian vault and `~/git/Agents-Wiki`: these are not git repos; copy or sync them.
+- Claude Code: copy `~/.claude.json`, and from `~/.claude/`: `CLAUDE.md`, `settings.json`, `agents/`, `skills/`, `hooks/`, `plugins/` and `projects/` (per-project memory). The rest of `~/.claude` is cache and history.
+- Spicetify: run `spicetify backup apply` after Spotify is installed.
+- `.zshrc` adds the `shopt` alias only if `~/git/Zshopt` exists. Clone it if you still use it.
+- `~/.local/bin/herdr`, `hermes*` and `grok` come from their own installers, not this repo.
+
+## Updating the Brewfile
+
+```sh
+brew bundle dump --force --file=~/.Brewfile
+```
+
+Then re-add the block at the bottom of the Brewfile: formulae from third-party taps that are not trusted are left out of the dump. Taps marked `trusted: true` are trusted on install.
 
 ## Not tracked on purpose
 
-- `~/.gitconfig.local` and `~/.gitconfig.signing`: machine identity and signing, included by `.gitconfig`.
 - `~/.config/spicetify`: managed by spicetify itself.
+- `~/.config/sketchybar`: its own repo, https://github.com/walshg3/sketchybar-islands (cloned by `bootstrap.sh`).
 - `~/.config/dynamic-island-sketchybar`: a copy of https://github.com/crissNb/Dynamic-Island-Sketchybar at commit 3f44ac6.
 - Anything holding tokens. `.gitignore` blocks the usual file names; check before adding new config folders.
 
 ## History
 
-Started 2026-11 from the live files of an older setup that was symlinked into a clone of someone else's dotfiles repo.
+Started 2026-11 from the live files of an older setup that was symlinked into a clone of someone else's dotfiles repo. Prepared for the move to a new MacBook on 2026-11-23.

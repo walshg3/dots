@@ -1,0 +1,45 @@
+# ============================================
+# Ghostty Terminal - Complete Configuration
+# ============================================
+# File: ~/.config/ghostty/config
+# Reload: Cmd+Shift+, (macOS)
+# View options: ghostty +show-config --default --docs
+
+# default reload config shift + cmd + ,
+
+auto-update = download
+
+
+
+
+theme = Catppuccin Mocha
+shell-integration = zsh
+
+# values are hidden native, transparent, tabs, hidden
+macos-titlebar-style = hidden
+
+
+
+
+#background-opacity = 0.9
+#window-padding-color = background
+
+window-inherit-font-size = true
+
+
+font-family = Hack Nerd Font Mono
+#font-thicken = true
+adjust-cell-height = 2
+
+window-height = 50
+window-width = 150
+
+#background-blur-radius = 20
+scrollback-limit = 1000000
+font-size = 14
+confirm-close-surface = false
+#window-decoration = true
+window-padding-x = 8
+window-padding-y = 8
+window-theme = auto
+#window-padding-balance = true

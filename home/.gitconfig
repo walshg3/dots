@@ -5,7 +5,7 @@
 
 [core]
 	longpaths = true
-	excludesfile = /Users/gregwalsh/.gitignore_global
+	excludesfile = ~/.gitignore_global
 	autocrlf = input
 
 [init]
@@ -114,12 +114,10 @@
 	email = gregwalsh96@gmail.com
 	name = walshg3
 	signingkey = /Users/gregwalsh/.ssh/signing_key.pub
-[maintenance]
-	repo = /Users/gregwalsh/git/CIST2110-S24-Programming-In-Python
 [gpg]
 	format = ssh
 [gpg "ssh"]
-	allowedSignersFile = /Users/gregwalsh/.ssh/allowed_signers
+	allowedSignersFile = ~/.ssh/allowed_signers
 [commit]
 	gpgsign = true
 [tag]
