@@ -6,7 +6,7 @@ Personal dotfiles for this Mac. Private.
 
 `home/` mirrors `$HOME`. `./link.sh` symlinks each item into place and is safe to re-run. It skips anything that already exists as a real file or folder.
 
-Tracked: `.zshrc`, `.zshenv`, `.aliases`, `.gitconfig`, `.gitconfig.functions`, `.gitignore_global`, `.Brewfile`, `.hammerspoon/`, `.config/kitty/`, `.config/cava/config`, `.local/bin/helper`.
+Tracked: `.zshrc`, `.zshenv`, `.aliases`, `.gitconfig`, `.gitconfig.functions`, `.gitignore_global`, `.Brewfile`, `.hammerspoon/`, `.config/cava/config`, `.local/bin/helper`.
 
 ## Not tracked on purpose
 
