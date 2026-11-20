@@ -154,9 +154,6 @@ new_window() {
 	RUNNING=$(osascript -e "tell application \"System Events\" to set Appli_Launch to exists (processes where name is \"$APP_TO_OPEN\")")
 
 	if ! [[ $RUNNING = true ]]; then
-		if [[ $APP_TO_OPEN = "kitty" ]]; then
-			open -a kitty.app --args -1
-		fi
 		osascript -e "tell application \"$APP_TO_OPEN\" to launch"
 		exit 0
 	fi
@@ -336,24 +333,4 @@ auto_stack() {
 	NEW_APP=$YABAI_WINDOW_ID
 	APP=$(yabai -m query --windows | jq "[.[] |select(.\"app\"==\"$1\" )|select(.\"id\"!=\"$NEW_APP\")][1].\"id\"")
 	yabai -m window "$APP" --stack "$NEW_APP"
-}
-
-kuake() {
-	if [[ $(yabai -m query --windows | jq "[.[]|select(.\"title\"==\"KUAKE\").\"title\"]| length") -eq 0 ]]; then
-		/Applications/kitty.app/Contents/MacOS/kitty -1 -T KUAKE -d ~ &
-		disown
-		KUAKE_ID=$(yabai -m query --windows | jq ".[]|select(.\"title\"==\"KUAKE\").\"id\"")
-		return 0
-	fi
-
-	KUAKE_ID=$(yabai -m query --windows | jq ".[]|select(.\"title\"==\"KUAKE\").\"id\"")
-	KUAKE_SPACE=$(yabai -m query --windows --window "$KUAKE_ID" | jq '."space"')
-	CURRENT_SPACE=$(yabai -m query --spaces --space | jq '."index"')
-
-	if [[ $KUAKE_SPACE -eq $CURRENT_SPACE ]]; then
-		yabai -m window "$KUAKE_ID" --space scratch
-		return 0
-	fi
-
-	yabai -m window "$KUAKE_ID" --opacity 0.1 --space "$CURRENT_SPACE" --focus "$KUAKE_ID" --opacity 0.0
 }

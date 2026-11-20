@@ -6,7 +6,7 @@ items=(
   .aliases .zshenv .zshrc
   .gitconfig .gitconfig.functions .gitignore_global
   .Brewfile .hammerspoon
-  .config/kitty .config/cava/config
+  .config/cava/config
   .local/bin/helper
 )
 for rel in "${items[@]}"; do
