@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# tmux-reap: reap leaked detached tmux sessions and stale Claude Code worktrees.
+#
+# WHY: agent flows (Claude Code worktree isolation, Conductor, OMX tmux skills)
+# spawn detached tmux sessions and never tear them down. tmux keeps every
+# detached session alive forever, so they accumulate until cleared by hand.
+#
+# WHAT IT DOES (conservative by default):
+#   1. Kills DETACHED sessions whose single pane is an idle shell (zsh/bash),
+#      i.e. nothing actually running. Never touches an attached session.
+#   2. In each git repo passed (or $PWD), removes .claude/worktrees/* that are
+#      BOTH clean (no uncommitted changes) AND fully merged into develop/master.
+#      Dirty or unmerged worktrees are reported and left alone.
+#
+# USAGE:
+#   tmux-reap                # reap sessions + worktrees in $PWD repo
+#   tmux-reap --dry-run      # show what would be reaped, change nothing
+#   tmux-reap --sessions     # only reap tmux sessions
+#   tmux-reap --worktrees    # only reap worktrees
+#   tmux-reap /path/to/repo  # target a specific repo for worktree pruning
+set -euo pipefail
+
+DRY=0; DO_SESSIONS=1; DO_WORKTREES=1; REPO="$PWD"
+for a in "$@"; do
+  case "$a" in
+    --dry-run) DRY=1 ;;
+    --sessions) DO_WORKTREES=0 ;;
+    --worktrees) DO_SESSIONS=0 ;;
+    -*) echo "unknown flag: $a" >&2; exit 2 ;;
+    *) REPO="$a" ;;
+  esac
+done
+run() { if [ "$DRY" = 1 ]; then echo "[dry-run] $*"; else "$@"; fi; }
+
+reap_sessions() {
+  command -v tmux >/dev/null || return 0
+  tmux info >/dev/null 2>&1 || { echo "tmux: no server"; return 0; }
+  local killed=0
+  while IFS=$'\t' read -r name attached panes cmd; do
+    [ "$attached" = 0 ] || continue          # never touch attached
+    [ "$panes" = 1 ] || continue             # leave multi-pane work alone
+    case "$cmd" in zsh|bash|sh|-zsh|-bash) ;; *) continue ;; esac  # idle shell only
+    run tmux kill-session -t "$name" && killed=$((killed+1))
+  done < <(tmux list-sessions -F '#{session_name}	#{session_attached}	#{session_windows}	#{pane_current_command}' 2>/dev/null)
+  echo "sessions reaped: $killed"
+}
+
+reap_worktrees() {
+  git -C "$REPO" rev-parse --git-dir >/dev/null 2>&1 || { echo "not a git repo: $REPO"; return 0; }
+  local merged removed=0
+  merged=$( { git -C "$REPO" branch --merged develop --format='%(refname:short)' 2>/dev/null
+              git -C "$REPO" branch --merged master  --format='%(refname:short)' 2>/dev/null; } )
+  while IFS= read -r line; do
+    case "$line" in worktree\ *) wt=${line#worktree } ;; branch\ *) br=${line#branch refs/heads/}
+      case "$wt" in */.claude/worktrees/*) ;; *) continue ;; esac
+      # "dirty" ignores submodule-pointer drift (a bare ` M production-tracking`
+      # gitlink advance is not real uncommitted work); real file changes still block.
+      local dirty
+      dirty=$( { git -C "$wt" status --porcelain 2>/dev/null \
+                  | grep -v '^ M production-tracking$' | grep -c '[^[:space:]]'; } || true)
+      if [ "$dirty" != 0 ]; then echo "keep (dirty):    ${wt##*/}"; continue; fi
+      if ! printf '%s\n' "$merged" | grep -qxF "$br"; then echo "keep (unmerged): ${wt##*/}"; continue; fi
+      run git -C "$REPO" worktree remove --force "$wt" && { echo "removed:         ${wt##*/}"; removed=$((removed+1)); }
+      ;;
+    esac
+  done < <(git -C "$REPO" worktree list --porcelain)
+  run git -C "$REPO" worktree prune
+  echo "worktrees removed: $removed"
+}
+
+[ "$DO_SESSIONS" = 1 ] && reap_sessions
+[ "$DO_WORKTREES" = 1 ] && reap_worktrees

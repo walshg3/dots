@@ -1,0 +1,4 @@
+#!/bin/zsh
+set -euo pipefail
+
+open -a Warp "$HOME/.local/bin/notmux.command"

@@ -1,59 +1,38 @@
-# zsh
-export ZSH="$HOME/.oh-my-zsh"
-ZSH_AUTOSUGGEST_STRATEGY=(history completion)
-export FZF_BASE=/opt/homebrew/opt/fzf
-export BAT_THEME="Catppuccin-mocha"
-#Enables history saving
+# zsh interactive config. Environment and PATH basics live in .zshenv.
+
+# History
 HISTFILE=~/.histfile
 HISTSIZE=10000
 SAVEHIST=$HISTSIZE
 setopt appendhistory
-setopt share_history #share history between multiple instances of zsh
+setopt share_history # share history between running shells
 setopt HIST_IGNORE_ALL_DUPS
 
-# Source environment
-#if [ -f "$HOME"/.zshenv ]; then
-#	source "$HOME"/.zshenv
-#fi
+# Aliases
+[ -f ~/.aliases ] && source ~/.aliases
 
-# source grc
-[[ -s "/etc/grc.zsh" ]] && source /etc/grc.zsh
-
-# Source aliases
-if [ -f "$HOME"/.aliases ]; then
-  source ~/.aliases
-fi
-
-
-
+# Completion paths. Don't call compinit here: znap (below) stubs it and runs it
+# once at the first prompt, so oh-my-zsh's call is a no-op too.
 if type brew &>/dev/null; then
-   FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
+  FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
 fi
-FPATH="$HOME/git/eza/completions/zsh:$FPATH"
 fpath=(~/.grok/completions/zsh $fpath)
-# Don't call compinit here: znap (below) stubs it and runs it once at the first
-# prompt, so oh-my-zsh's call is a no-op too. Just add completion dirs to fpath.
 
-##
-#
-# Znap plugin management
-#
-##
-# Source zsh plugins
-# Download Znap, if it's not there yet.
+# Znap (downloads itself on first run)
 [[ -f ~/.config/zsnap/zsh-snap/znap.zsh ]] ||
-    git clone --depth 1 -- \
-        https://github.com/marlonrichert/zsh-snap.git ~/.config/zsnap/zsh-snap
-# Start znap
+  git clone --depth 1 -- \
+    https://github.com/marlonrichert/zsh-snap.git ~/.config/zsnap/zsh-snap
 source ~/.config/zsnap/zsh-snap/znap.zsh
 
-# oh my zsh plugins
+# oh-my-zsh
+export ZSH="$HOME/.oh-my-zsh"
+export FZF_BASE=/opt/homebrew/opt/fzf
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 plugins=(
-git sudo macos zoxide zsh-navigation-tools zsh-interactive-cd history-substring-search
-wd universalarchive colored-man-pages zsh-ssh fzf-tab
-zsh-autosuggestions )
-
-fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
+  git sudo macos zoxide zsh-navigation-tools zsh-interactive-cd history-substring-search
+  wd universalarchive colored-man-pages zsh-ssh fzf-tab
+  zsh-autosuggestions
+)
 source $ZSH/oh-my-zsh.sh
 
 # zsh-syntax-highlighting must be sourced AFTER oh-my-zsh, and the Catppuccin
@@ -76,16 +55,13 @@ if [[ -o interactive && -z "$TMUX" && -z "${NO_TMUX:-}" \
   command -v tmux >/dev/null 2>&1 && tmux
 fi
 
+# Colors
 source ~/.config/grc.zsh
 export LS_COLORS="$(vivid generate catppuccin-mocha)"
-#export LS_COLORS="$(vivid generate catppuccin-macchiato)"
-#export LS_COLORS="$(vivid generate catppuccin-latte)"
-# export LS_COLORS="$(vivid generate snazzy)"
+export BAT_THEME="Catppuccin-mocha"
 
-#FZF
-#export FZF_DEFAULT_COMMAND="fd . $HOME"
+# fzf
 export FZF_DEFAULT_COMMAND="fd --type f --strip-cwd-prefix --hidden --follow --exclude '.git' --exclude '/Library/**' "
-#export FZF_DEFAULT_COMMAND='rg --files --hidden 2> /dev/null'
 export FZF_DEFAULT_OPTS="
 --layout=reverse
 --info=inline
@@ -93,7 +69,7 @@ export FZF_DEFAULT_OPTS="
 --multi
 --color=fg:#cad3f5,header:#ed8796,info:#c6a0f6,pointer:#f4dbd6 \
 --color=marker:#f4dbd6,fg+:#cad3f5,prompt:#c6a0f6,hl+:#ed8796 \
---color=bg+:#363a4f,bg:#24273a,spinner:#f4dbd6,hl:#ed8796 
+--color=bg+:#363a4f,bg:#24273a,spinner:#f4dbd6,hl:#ed8796
 --preview-window=:hidden
 --preview '([[ -f {} ]] && (bat --style=numbers --color=always {} || cat {})) || ([[ -d {} ]] && (tree -C {} | less)) || echo {} 2> /dev/null | head -200'
 --prompt='∼ ' --pointer='▶' --marker='✓'
@@ -107,40 +83,10 @@ export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_ALT_C_COMMAND="fd -t d . $HOME"
 source /opt/homebrew/opt/fzf/shell/key-bindings.zsh
 
-# # Chroma Term
-# alias ssh="ct ssh"
-
-#spaceship
-# source "/usr/local/opt/spaceship/spaceship.zsh"
-
-#starship
-eval "$(starship init zsh)"
-
-# The Fuck
-eval $(thefuck --alias)
-
-# alias
-alias nmap='grc nmap'
-# alias cat='ccat'
-# Agent shells (Claude Code, T3) need plain ls; keep eza for interactive use.
-[ -z "$CLAUDECODE$T3CODE_THREAD_ID" ] && alias ls='eza -a --group-directories-first --icons=always'
-#alias ls='eza --icons'
-#alias ll='eza -l'
-# sort by size
-#alias lls='eza -lS'
-# sort by date
-#alias lld='eza -lD'
-#alias la='eza -la'
-#alias l='eza -l'
-#alias lsd='eza -d */'
-#alias lla='eza -la'
-#alias lsltr='eza -snew --icons'
-alias vi="nvim"
-alias nt="terminal-notmux"
-
+# Completion menu (fzf-tab)
 zstyle ':completion:*' menu no
 zstyle ':completion:*:*:*:*:*' menu no
-zstyle ':completion::complete:*' use-cache 1                    #enables completion caching
+zstyle ':completion::complete:*' use-cache 1
 zstyle ':completion::complete:*' cache-path ~/.zsh/cache
 zstyle ':fzf-tab:*' fzf-flags \
   --height=80% \
@@ -157,23 +103,26 @@ zstyle ':fzf-tab:*' group-colors \
   $'\033[38;2;249;226;175m' \
   $'\033[38;2;245;194;231m' \
   $'\033[38;2;148;226;213m'
-alias shopt='/Users/gregwalsh/git/Zshopt/shopt'
-export VISUAL=vim
-export EDITOR=vim
 
-export PATH="/opt/homebrew/bin:$PATH"
+# Prompt and tools
+eval "$(starship init zsh)"
+eval $(thefuck --alias)
 
-# bun completions
-[ -s "/Users/gregwalsh/.bun/_bun" ] && source "/Users/gregwalsh/.bun/_bun"
-
-
+# Aliases that depend on the tools above
+alias nmap='grc nmap'
+# Agent shells (Claude Code, T3) need plain ls; keep eza for interactive use.
+[ -z "$CLAUDECODE$T3CODE_THREAD_ID" ] && alias ls='eza -a --group-directories-first --icons=always'
+alias vi="nvim"
+alias nt="terminal-notmux"
+[ -x "$HOME/git/Zshopt/shopt" ] && alias shopt="$HOME/git/Zshopt/shopt"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
+[ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
+
+# PATH additions that must come before Homebrew
 export PATH="$BUN_INSTALL/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
-
 # >>> grok installer >>>
 export PATH="$HOME/.grok/bin:$PATH"
-# grok completions fpath moved to the top of the completion setup (see compinit note)
 # <<< grok installer <<<
