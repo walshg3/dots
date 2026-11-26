@@ -240,13 +240,4 @@ alt-shift-l = ['join-with right', 'exec-and-forget /opt/homebrew/opt/sketchybar/
 alt-shift-r = ['exec-and-forget launchctl kickstart -k gui/$(id -u)/homebrew.mxcl.sketchybar', 'mode main']
 
 [workspace-to-monitor-force-assignment]
-1 = 'LG QHD'
-2 = 'LG QHD'
-3 = 'LG QHD'
 4 = 'DELL P2723QE'
-B = 'LG QHD'
-C = 'LG QHD'
-M = 'LG QHD'
-N = 'LG QHD'
-T = 'LG QHD'
-V = 'LG QHD'
