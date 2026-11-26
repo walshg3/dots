@@ -20,7 +20,10 @@ START = (
 PATTERNS = [
     (re.compile(START + r"(?:/usr/bin/|/bin/)?pkill\b"), "pkill"),
     (re.compile(START + r"(?:/usr/bin/|/bin/)?killall\b"), "killall"),
-    (re.compile(r"\bpgrep\b[^\n;]*\|\s*(?:sudo\s+)?xargs\b[^\n;]*\bkill\b"), "pgrep | xargs kill"),
+    (
+        re.compile(START + r"(?:/usr/bin/)?pgrep\b[^\n;|]*\|\s*(?:sudo\s+)?xargs\b[^\n;|]*\bkill\b"),
+        "pgrep | xargs kill",
+    ),
 ]
 
 MESSAGE = (
@@ -30,6 +33,26 @@ MESSAGE = (
     "list, then `kill <pid>`. For a stuck background task, stop it by its task ID."
 )
 
+HEREDOC = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\1[^\n]*\n")
+SINGLE_QUOTED = re.compile(r"'[^']*'")
+
+
+def strip_data(command: str) -> str:
+    """Drop heredoc bodies and single-quoted text: they are data, not commands.
+
+    Keeps the heredoc's opening line, so anything after `<<EOF` on that line is
+    still checked. Double-quoted text is left in because `$(...)` runs there.
+    """
+    out, pos = [], 0
+    for m in HEREDOC.finditer(command):
+        if m.start() < pos:
+            continue
+        out.append(command[pos:m.end()])
+        end = re.compile(r"^\t*" + re.escape(m.group(2)) + r"[ \t]*$", re.M).search(command, m.end())
+        pos = end.end() if end else len(command)
+    out.append(command[pos:])
+    return SINGLE_QUOTED.sub("''", "".join(out))
+
 
 def main() -> int:
     try:
@@ -38,7 +61,7 @@ def main() -> int:
         return 0  # Not our input shape; don't block.
     if data.get("tool_name") != "Bash":
         return 0
-    command = (data.get("tool_input") or {}).get("command") or ""
+    command = strip_data((data.get("tool_input") or {}).get("command") or "")
     for pattern, what in PATTERNS:
         if pattern.search(command):
             print(MESSAGE.format(what=what), file=sys.stderr)
