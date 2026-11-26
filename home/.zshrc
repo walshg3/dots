@@ -126,3 +126,7 @@ export PATH="$HOME/.local/bin:$PATH"
 # >>> grok installer >>>
 export PATH="$HOME/.grok/bin:$PATH"
 # <<< grok installer <<<
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/gregwalsh/.local/bin:$PATH"
