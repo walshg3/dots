@@ -1,9 +1,13 @@
+config-version = 2
+# Workspaces kept alive even when empty (v1 inferred these from keybindings)
+persistent-workspaces = ['1', '2', '3', '4', '5', 'M', 'T', 'B', 'C', 'V', 'N']
+
 start-at-login = true
 automatically-unhide-macos-hidden-apps = true
 
 after-startup-command = [
   'exec-and-forget sketchybar',
-  'exec-and-forget borders active_color=0xffe1e3e4 inactive_color=0xff494d64 width=5.0',
+  'exec-and-forget borders active_color=0xffcba6f7 inactive_color=0xff45475a width=3.0',
 ]
 exec-on-workspace-change = [
   '/bin/bash',
@@ -23,11 +27,11 @@ default-root-container-orientation = 'auto'
 key-mapping.preset = 'qwerty'
 
 [gaps]
-inner.horizontal = 10
-inner.vertical =   10
+inner.horizontal = 6
+inner.vertical =   6
 outer.left =       12
 outer.bottom =     10
-outer.top =        [{monitor."built-in.*" = 15}, 55]
+outer.top =        [{monitor."built-in.*" = 10}, 55]
 outer.right =      12
 
 # Browser Picture-in-Picture rules MUST come before the corresponding routing
@@ -240,9 +244,9 @@ alt-shift-r = ['exec-and-forget launchctl kickstart -k gui/$(id -u)/homebrew.mxc
 2 = 'LG QHD'
 3 = 'LG QHD'
 4 = 'DELL P2723QE'
-B = 'LG QHG'
-C = 'LG QHG'
-M = 'LG QHG'
-N = 'LG QHG'
-T = 'LG QHG'
-V = 'LG QHG'
+B = 'LG QHD'
+C = 'LG QHD'
+M = 'LG QHD'
+N = 'LG QHD'
+T = 'LG QHD'
+V = 'LG QHD'
