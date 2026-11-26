@@ -15,7 +15,7 @@ Tracked:
 - Shell: `.zshrc`, `.zshenv`, `.aliases`, `.zsh/catppuccin_*` (syntax-highlighting themes), `.config/grc.zsh`, `.config/starship.toml`, `.tmux.conf`, `.chromaterm.yml`
 - Git: `.gitconfig`, `.gitconfig.functions`, `.gitignore_global`, `.config/git/ignore`
 - Desktop: `.hammerspoon/`, `.config/aerospace/`, `.config/ghostty/config`, `.config/cmux/`, `.config/rex/init.lua`
-- Tools: `.config/nvim/` (LazyVim), `.config/btop/btop.conf`, `.config/fastfetch/config.conf`, `.config/herdr/config.toml`, `.config/lazygit/config.yml`, `.config/gh/config.yml`, `.config/cava/config`
+- Tools: `.config/nvim/` (LazyVim), `.config/btop/btop.conf`, `.config/fastfetch/config.conf`, `.config/herdr/config.toml`, `.config/lazygit/config.yml`, `.config/gh/config.yml`, `.config/cava/config`, `.claude/statusline-command.sh` (Claude Code status line)
 - Scripts: `.local/bin/helper`, `tmux-reap`, `prune-detached-tmux`, `terminal-notmux`, `notmux.command`, `color-tests/`
 - Packages: `.Brewfile` (formulae, casks, Mac App Store apps, VS Code extensions)
 

@@ -14,7 +14,7 @@ items=(
   .config/nvim .config/btop/btop.conf .config/fastfetch/config.conf
   .config/cmux/cmux.json .config/cmux/settings.json .config/rex/init.lua
   .config/herdr/config.toml .config/lazygit/config.yml .config/gh/config.yml
-  .config/cava/config
+  .config/cava/config .claude/statusline-command.sh
   .local/bin/helper .local/bin/tmux-reap .local/bin/prune-detached-tmux
   .local/bin/terminal-notmux .local/bin/notmux.command .local/bin/color-tests
 )
