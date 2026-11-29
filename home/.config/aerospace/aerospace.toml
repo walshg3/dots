@@ -64,10 +64,7 @@ outer.right =      12
 [[on-window-detected]] # Bitwarden extension popup in Dia
   if.app-id = 'company.thebrowser.dia'
   if.window-title-regex-substring = '^$'
-  run = [
-    'layout floating',
-    'exec-and-forget ~/.config/aerospace/center-bitwarden-popup.sh',
-  ]
+  run = ['layout floating']
 
 [[on-window-detected]] # Dia default
   if.app-id = 'company.thebrowser.dia'
