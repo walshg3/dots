@@ -182,6 +182,7 @@ alt-comma = 'layout accordion horizontal vertical'
 cmd-alt-ctrl-enter = 'exec-and-forget open -n /Applications/Ghostty.app'
 cmd-alt-ctrl-f = 'fullscreen'
 alt-s = 'layout floating tiling'
+alt-backslash = 'exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --bar hidden=toggle' # show/hide SketchyBar to reach the macOS menu bar
 alt-e = 'balance-sizes'
 
 ctrl-left = 'focus left'
