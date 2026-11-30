@@ -229,6 +229,3 @@ alt-shift-j = ['join-with down', 'mode main']
 alt-shift-k = ['join-with up', 'mode main']
 alt-shift-l = ['join-with right', 'mode main']
 alt-shift-r = ['exec-and-forget launchctl kickstart -k gui/$(id -u)/sh.brew.sketchybar', 'mode main']
-
-[workspace-to-monitor-force-assignment]
-4 = 'DELL P2723QE'
