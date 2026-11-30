@@ -5,17 +5,18 @@ persistent-workspaces = ['1', '2', '3', '4', '5', 'M', 'T', 'B', 'C', 'V', 'N']
 start-at-login = true
 automatically-unhide-macos-hidden-apps = true
 
+# SketchyBar is owned by launchd (~/Library/LaunchAgents/sh.brew.sketchybar.plist),
+# not started here; restart it with `launchctl kickstart -k gui/$UID/sh.brew.sketchybar`.
 after-startup-command = [
-  'exec-and-forget sketchybar',
   'exec-and-forget borders active_color=0xffcba6f7 inactive_color=0xff45475a width=3.0',
 ]
 exec-on-workspace-change = [
   '/bin/bash',
   '-c',
-  '/opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE; ~/.config/aerospace/move-pip.sh; ~/.config/aerospace/move-codex-pet.sh',
+  '/opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE; ~/.config/aerospace/move-pip.sh',
 ]
 
-on-focus-changed = [ 'exec-and-forget /bin/bash -lc "/opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_focus_change; ~/.config/aerospace/move-codex-pet.sh"' ]
+on-focus-changed = [ 'exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_focus_change' ]
 
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
@@ -64,10 +65,7 @@ outer.right =      12
 [[on-window-detected]] # Bitwarden extension popup in Dia
   if.app-id = 'company.thebrowser.dia'
   if.window-title-regex-substring = '^$'
-  run = [
-    'layout floating',
-    'exec-and-forget ~/.config/aerospace/center-bitwarden-popup.sh',
-  ]
+  run = ['layout floating']
 
 [[on-window-detected]] # Dia default
   if.app-id = 'company.thebrowser.dia'
@@ -237,7 +235,7 @@ alt-shift-h = ['join-with left', 'exec-and-forget /opt/homebrew/opt/sketchybar/b
 alt-shift-j = ['join-with down', 'exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_mode_change MODE=main', 'mode main']
 alt-shift-k = ['join-with up', 'exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_mode_change MODE=main', 'mode main']
 alt-shift-l = ['join-with right', 'exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_mode_change MODE=main', 'mode main']
-alt-shift-r = ['exec-and-forget launchctl kickstart -k gui/$(id -u)/homebrew.mxcl.sketchybar', 'mode main']
+alt-shift-r = ['exec-and-forget launchctl kickstart -k gui/$(id -u)/sh.brew.sketchybar', 'mode main']
 
 [workspace-to-monitor-force-assignment]
 4 = 'DELL P2723QE'
