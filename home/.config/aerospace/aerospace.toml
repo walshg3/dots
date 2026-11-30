@@ -18,6 +18,10 @@ exec-on-workspace-change = [
 
 on-focus-changed = [ 'exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_focus_change' ]
 
+# Drives the SketchyBar mode label for every mode switch, so bindings don't
+# each need their own trigger (and none can forget to send MODE=main).
+on-mode-changed = [ 'exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_mode_change MODE=$(/opt/homebrew/bin/aerospace list-modes --current)' ]
+
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
 
@@ -35,32 +39,23 @@ outer.bottom =     10
 outer.top =        [{monitor."built-in.*" = 10}, 55]
 outer.right =      12
 
-# Browser Picture-in-Picture rules MUST come before the corresponding routing
-# rules. AeroSpace stops at the first matching callback unless told otherwise,
-# so a PiP rule placed after a generic app-id rule never fires.
+# Picture-in-Picture rule MUST come before the browser routing rules.
+# AeroSpace stops at the first matching callback unless told otherwise, so a
+# PiP rule placed after a generic app-id rule never fires. One title match
+# covers every browser (Arc, Zen, Dia, Firefox: "Picture-in-Picture" or
+# "Picture in Picture").
 
-[[on-window-detected]] # Arc PiP
-  if.app-id = 'company.thebrowser.Browser'
-  if.window-title-regex-substring = 'Picture-in-Picture'
+[[on-window-detected]] # Picture-in-Picture (any app)
+  if.window-title-regex-substring = '(?i)Picture[- ]in[- ]Picture'
   run = ['layout floating']
 
 [[on-window-detected]] # Arc default
   if.app-id = 'company.thebrowser.Browser'
   run = 'move-node-to-workspace B'
 
-[[on-window-detected]] # Zen PiP
-  if.app-id = 'app.zen-browser.zen'
-  if.window-title-regex-substring = 'Picture-in-Picture'
-  run = ['layout floating']
-
 [[on-window-detected]] # Zen default
   if.app-id = 'app.zen-browser.zen'
   run = 'move-node-to-workspace B'
-
-[[on-window-detected]] # Dia PiP
-  if.app-id = 'company.thebrowser.dia'
-  if.window-title-regex-substring = 'Picture-in-Picture'
-  run = ['layout floating']
 
 [[on-window-detected]] # Bitwarden extension popup in Dia
   if.app-id = 'company.thebrowser.dia'
@@ -187,6 +182,7 @@ alt-comma = 'layout accordion horizontal vertical'
 cmd-alt-ctrl-enter = 'exec-and-forget open -n /Applications/Ghostty.app'
 cmd-alt-ctrl-f = 'fullscreen'
 alt-s = 'layout floating tiling'
+alt-backslash = 'exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --bar hidden=toggle' # show/hide SketchyBar to reach the macOS menu bar
 alt-e = 'balance-sizes'
 
 ctrl-left = 'focus left'
@@ -204,9 +200,9 @@ alt-shift-k = 'move up'
 alt-shift-l = 'move right'
 
 
-alt-shift-semicolon = ['exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_mode_change MODE=service', 'mode service']
+alt-shift-semicolon = ['mode service']
 
-alt-shift-r = ['exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_mode_change MODE=resize', 'mode resize']
+alt-shift-r = ['mode resize']
 
 [mode.resize.binding]
 h = 'resize width -50'
@@ -218,23 +214,19 @@ b = 'balance-sizes'
 alt-shift-minus = 'resize smart -50'
 alt-shift-equal = 'resize smart +50'
 
-enter = ['exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_mode_change MODE=main', 'mode main']
-esc = ['exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_mode_change MODE=main', 'mode main']
+enter = ['mode main']
+esc = ['mode main']
 
 [mode.service.binding]
-esc = ['reload-config', 'exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_mode_change MODE=main', 'mode main']
-r = ['flatten-workspace-tree', 'exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_mode_change MODE=main', 'mode main'] # reset layout
+esc = ['reload-config', 'mode main']
+r = ['flatten-workspace-tree', 'mode main'] # reset layout
 #s = ['layout sticky tiling', 'mode main'] # sticky is not yet supported https://github.com/nikitabobko/AeroSpace/issues/2
-f = [
-  'layout floating tiling',
-  'exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_mode_change MODE=main',
-  'mode main',
-] # Toggle between floating and tiling layout
-backspace = ['close-all-windows-but-current', 'exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_mode_change MODE=main', 'mode main']
-alt-shift-h = ['join-with left', 'exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_mode_change MODE=main', 'mode main']
-alt-shift-j = ['join-with down', 'exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_mode_change MODE=main', 'mode main']
-alt-shift-k = ['join-with up', 'exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_mode_change MODE=main', 'mode main']
-alt-shift-l = ['join-with right', 'exec-and-forget /opt/homebrew/opt/sketchybar/bin/sketchybar --trigger aerospace_mode_change MODE=main', 'mode main']
+f = ['layout floating tiling', 'mode main'] # Toggle between floating and tiling layout
+backspace = ['close-all-windows-but-current', 'mode main']
+alt-shift-h = ['join-with left', 'mode main']
+alt-shift-j = ['join-with down', 'mode main']
+alt-shift-k = ['join-with up', 'mode main']
+alt-shift-l = ['join-with right', 'mode main']
 alt-shift-r = ['exec-and-forget launchctl kickstart -k gui/$(id -u)/sh.brew.sketchybar', 'mode main']
 
 [workspace-to-monitor-force-assignment]
