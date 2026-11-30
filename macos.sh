@@ -122,6 +122,27 @@ put com.apple.screencapture disable-shadow bool true
 put com.apple.LaunchServices LSQuarantine bool false            # no "downloaded from the internet" prompt
 put com.apple.ActivityMonitor ShowCategory int 100              # all processes
 
+###############################################################################
+# Keyboard shortcuts: Mission Control "Move left/right a space" off, so
+# ctrl(-shift)-left/right reach AeroSpace
+###############################################################################
+for hk in "79 123 8650752" "80 123 8781824" "81 124 8650752" "82 124 8781824"; do
+  read -r id key mods <<<"$hk"
+  if [ "$check" = 1 ]; then
+    have=$(defaults export com.apple.symbolichotkeys - | plutil -extract "AppleSymbolicHotKeys.$id.enabled" raw - 2>/dev/null) || have="<unset>"
+    if [ "$have" != "false" ]; then
+      printf 'differs: symbolic hotkey %s enabled (have %s, want false)\n' "$id" "$have"
+      diffs=$((diffs + 1))
+    fi
+  else
+    defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add "$id" \
+      "<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>65535</integer><integer>$key</integer><integer>$mods</integer></array><key>type</key><string>standard</string></dict></dict>"
+  fi
+done
+if [ "$check" = 0 ]; then
+  /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+fi
+
 if [ "$check" = 1 ]; then
   echo "$diffs setting(s) differ."
   exit 0
