@@ -21,6 +21,105 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "matcher": "AskUserQuestion|ExitPlanMode",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'f=\"$HOME/.config/sketchybar/helpers/agent_status.sh\"; [ -x \"$f\" ] || exit 0; \"$f\" claude PreToolUse >/dev/null 2>&1 || true'",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'f=\"$HOME/.config/sketchybar/helpers/agent_status.sh\"; [ -x \"$f\" ] || exit 0; \"$f\" claude UserPromptSubmit >/dev/null 2>&1 || true'",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'f=\"$HOME/.config/sketchybar/helpers/agent_status.sh\"; [ -x \"$f\" ] || exit 0; \"$f\" claude PostToolUse >/dev/null 2>&1 || true'",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'f=\"$HOME/.config/sketchybar/helpers/agent_status.sh\"; [ -x \"$f\" ] || exit 0; \"$f\" claude PostToolUseFailure >/dev/null 2>&1 || true'",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'f=\"$HOME/.config/sketchybar/helpers/agent_status.sh\"; [ -x \"$f\" ] || exit 0; \"$f\" claude PermissionRequest >/dev/null 2>&1 || true'",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt|elicitation_dialog|idle_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'f=\"$HOME/.config/sketchybar/helpers/agent_status.sh\"; [ -x \"$f\" ] || exit 0; \"$f\" claude Notification >/dev/null 2>&1 || true'",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'f=\"$HOME/.config/sketchybar/helpers/agent_status.sh\"; [ -x \"$f\" ] || exit 0; \"$f\" claude Stop >/dev/null 2>&1 || true'",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'f=\"$HOME/.config/sketchybar/helpers/agent_status.sh\"; [ -x \"$f\" ] || exit 0; \"$f\" claude StopFailure >/dev/null 2>&1 || true'",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'f=\"$HOME/.config/sketchybar/helpers/agent_status.sh\"; [ -x \"$f\" ] || exit 0; \"$f\" claude SessionEnd >/dev/null 2>&1 || true'",
+            "timeout": 3
+          }
+        ]
       }
     ]
   },
