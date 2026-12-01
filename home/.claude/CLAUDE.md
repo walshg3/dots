@@ -32,6 +32,15 @@ Be direct: no filler, no emoji, no em dashes. Address me as Greg.
 - Minimize tmux. Use it only for interactive work that must survive across
   calls (ssh, installers, REPLs); name the session and kill it when done.
 
+## Engineering
+- When I correct a repeated mistake, propose a check a machine enforces (lint
+  rule, type, test, hook, script) before adding a line to an instructions file.
+- Verify against the real artifact, not a proxy or "it compiles". Method:
+  `~/.claude/skills/principle-prove-it-works/SKILL.md` (slash-only, so read the
+  file). Say how you verified, or that you couldn't.
+- Make the smallest change that solves the problem. Don't add comments to
+  justify a quick fix; fix the root cause. A project's own comment rules win.
+
 ## Safety
 - To stop a process, find it with `pgrep -lx <name>`, read the list, then
   `kill <pid>`. Never `pkill`, `killall` or `pgrep -f | xargs kill`
