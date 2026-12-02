@@ -4,7 +4,7 @@ tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git"
 tap "bramstein/webfonttools", trusted: true
 tap "cloudflare/cloudflare"
 tap "epk/epk", trusted: true
-tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae", trusted: true
+tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae"
 tap "jandedobbeleer/oh-my-posh"
 tap "joncrangle/tap", trusted: true
 tap "khanhas/tap"
@@ -629,8 +629,8 @@ cargo "librespot"
 npm "@openai/codex"
 # Formulae from third-party taps. `brew bundle dump` leaves these out while
 # their taps are untrusted, so they are listed by hand.
-brew "felixkratz/formulae/sketchybar"
-brew "felixkratz/formulae/borders"
+brew "felixkratz/formulae/sketchybar", trusted: true
+brew "felixkratz/formulae/borders", trusted: true
 brew "joncrangle/tap/sketchybar-system-stats"
 brew "bramstein/webfonttools/sfnt2woff"
 brew "bramstein/webfonttools/sfnt2woff-zopfli"

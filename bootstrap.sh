@@ -18,13 +18,19 @@ if ! [ -x /opt/homebrew/bin/brew ]; then
 fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
-step "Trust third-party taps the Brewfile relies on"
+step "Trust the third-party taps and formulae the Brewfile marks trusted"
 # Homebrew refuses to load formulae and casks from untrusted taps. The Brewfile
-# marks them `trusted: true`; trusting them here as well is a belt-and-braces step.
+# marks whole taps or single formulae `trusted: true` (felixkratz: only
+# sketchybar and borders); trusting them here as well is a belt-and-braces step.
 grep -E '^tap ".*trusted: true' "$repo/home/.Brewfile" | sed -E 's/^tap "([^"]+)".*/\1/' |
   while read -r tap; do
     brew tap "$tap" >/dev/null 2>&1 || true
-    brew trust "$tap" >/dev/null 2>&1 || echo "could not trust $tap" >&2
+    brew trust --tap "$tap" >/dev/null 2>&1 || echo "could not trust $tap" >&2
+  done
+grep -E '^brew "[^"/]+/[^"/]+/[^"]+".*trusted: true' "$repo/home/.Brewfile" | sed -E 's/^brew "([^"]+)".*/\1/' |
+  while read -r formula; do
+    brew tap "${formula%/*}" >/dev/null 2>&1 || true
+    brew trust --formula "$formula" >/dev/null 2>&1 || echo "could not trust $formula" >&2
   done
 
 step "Brewfile (long; mas apps need you signed in to the App Store)"
@@ -61,6 +67,8 @@ if ! [ -d "$HOME/.config/sketchybar/.git" ]; then
   git clone https://github.com/walshg3/sketchybar-islands.git "$HOME/.config/sketchybar" || \
     echo "sketchybar clone failed; re-run ./bootstrap.sh once the network is up." >&2
 fi
+# launchd owns sketchybar (AeroSpace only starts borders).
+brew services start sketchybar >/dev/null 2>&1 || echo "could not start the sketchybar service" >&2
 
 step "Done"
 cat <<'MSG'
