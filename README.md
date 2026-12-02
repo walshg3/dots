@@ -54,7 +54,7 @@ Not in the repo on purpose. AirDrop or an encrypted disk, never a commit.
 
 ## After bootstrap
 
-- `brew trust --formula felixkratz/formulae/sketchybar felixkratz/formulae/borders`, then `brew services start sketchybar`. launchd runs SketchyBar; AeroSpace starts borders.
+- launchd runs SketchyBar (bootstrap starts the brew service); AeroSpace starts borders.
 - Grant Accessibility (and Screen Recording where asked) to AeroSpace, Hammerspoon, Raycast, sketchybar and borders, and Full Disk Access to sketchybar for the Messages unread badge.
 - Raycast: export settings and data from Raycast's settings on the old Mac and import the file here.
 - Obsidian vault and `~/git/Agents-Wiki`: these are not git repos; copy or sync them.
@@ -69,7 +69,7 @@ Not in the repo on purpose. AirDrop or an encrypted disk, never a commit.
 brew bundle dump --force --file=~/.Brewfile
 ```
 
-Then re-add the block at the bottom of the Brewfile: formulae from third-party taps that are not trusted are left out of the dump. Taps marked `trusted: true` are trusted on install.
+Then re-add the block at the bottom of the Brewfile: formulae from third-party taps that are not trusted are left out of the dump. Taps and formulae marked `trusted: true` are trusted on install; from felixkratz/formulae only sketchybar and borders are trusted, not the whole tap.
 
 ## Not tracked on purpose
 
