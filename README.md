@@ -8,14 +8,15 @@ Personal dotfiles for this Mac. Private.
 
 `./bootstrap.sh` sets up a fresh Mac: Command Line Tools, Homebrew, the Brewfile, oh-my-zsh and its custom plugins, `link.sh`, and the sketchybar config clone.
 
-`./macos.sh` applies system preferences (Dock, Finder, keyboard, trackpad, hot corners, screenshots). `./macos.sh --check` lists settings that differ without changing anything.
+`./macos.sh` applies system preferences (Dock, Finder, keyboard, trackpad, hot corners, screenshots, and turns off the Mission Control Space-switching shortcuts that clash with AeroSpace). `./macos.sh --check` lists settings that differ without changing anything.
 
 Tracked:
 
 - Shell: `.zshrc`, `.zshenv`, `.aliases`, `.zsh/catppuccin_*` (syntax-highlighting themes), `.config/grc.zsh`, `.config/starship.toml`, `.tmux.conf`, `.chromaterm.yml`
 - Git: `.gitconfig`, `.gitconfig.functions`, `.gitignore_global`, `.config/git/ignore`
 - Desktop: `.hammerspoon/`, `.config/aerospace/`, `.config/ghostty/config`, `.config/cmux/`, `.config/rex/init.lua`
-- Tools: `.config/nvim/` (LazyVim), `.config/btop/btop.conf`, `.config/fastfetch/config.conf`, `.config/herdr/config.toml`, `.config/lazygit/config.yml`, `.config/gh/config.yml`, `.config/cava/config`, `.claude/settings.json` and `.claude/statusline-command.sh` (Claude Code settings and status line)
+- Tools: `.config/nvim/` (LazyVim), `.config/btop/btop.conf`, `.config/fastfetch/config.conf`, `.config/herdr/config.toml`, `.config/lazygit/config.yml`, `.config/gh/config.yml`, `.config/cava/config`
+- Agents: `.claude/settings.json`, `.claude/CLAUDE.md`, `.claude/statusline-command.sh`, `.claude/hooks/block-broad-kill.py` (Claude Code), `.codex/hooks.json` (Codex hooks; both agents' hooks feed the SketchyBar agent indicator)
 - Scripts: `.local/bin/helper`, `tmux-reap`, `prune-detached-tmux`, `terminal-notmux`, `notmux.command`, `color-tests/`
 - Packages: `.Brewfile` (formulae, casks, Mac App Store apps, VS Code extensions)
 
@@ -53,13 +54,14 @@ Not in the repo on purpose. AirDrop or an encrypted disk, never a commit.
 
 ## After bootstrap
 
-- Grant Accessibility (and Screen Recording where asked) to AeroSpace, Hammerspoon, Raycast, sketchybar and borders. AeroSpace starts sketchybar and borders itself.
+- `brew trust --formula felixkratz/formulae/sketchybar felixkratz/formulae/borders`, then `brew services start sketchybar`. launchd runs SketchyBar; AeroSpace starts borders.
+- Grant Accessibility (and Screen Recording where asked) to AeroSpace, Hammerspoon, Raycast, sketchybar and borders, and Full Disk Access to sketchybar for the Messages unread badge.
 - Raycast: export settings and data from Raycast's settings on the old Mac and import the file here.
 - Obsidian vault and `~/git/Agents-Wiki`: these are not git repos; copy or sync them.
-- Claude Code: copy `~/.claude.json`, and from `~/.claude/`: `CLAUDE.md`, `settings.json`, `agents/`, `skills/`, `hooks/`, `plugins/` and `projects/` (per-project memory). The rest of `~/.claude` is cache and history.
+- Claude Code: copy `~/.claude.json`, and from `~/.claude/`: `agents/`, `skills/`, `plugins/` and `projects/` (per-project memory). `settings.json`, `CLAUDE.md` and the kill hook are linked from this repo; the rest of `~/.claude` is cache and history.
+- Codex: start `codex` and run `/hooks` to trust the linked hooks. Trust lives in `~/.codex/config.toml`, which is not tracked.
 - Spicetify: run `spicetify backup apply` after Spotify is installed.
-- `.zshrc` adds the `shopt` alias only if `~/git/Zshopt` exists. Clone it if you still use it.
-- `~/.local/bin/herdr`, `hermes*` and `grok` come from their own installers, not this repo.
+- `~/.local/bin/claude`, `t3`, `agy`, `fix-storage` and `hermes*` come from their own installers, not this repo.
 
 ## Updating the Brewfile
 
@@ -73,9 +75,4 @@ Then re-add the block at the bottom of the Brewfile: formulae from third-party t
 
 - `~/.config/spicetify`: managed by spicetify itself.
 - `~/.config/sketchybar`: its own repo, https://github.com/walshg3/sketchybar-islands (cloned by `bootstrap.sh`).
-- `~/.config/dynamic-island-sketchybar`: a copy of https://github.com/crissNb/Dynamic-Island-Sketchybar at commit 3f44ac6.
 - Anything holding tokens. `.gitignore` blocks the usual file names; check before adding new config folders.
-
-## History
-
-Started 2026-11 from the live files of an older setup that was symlinked into a clone of someone else's dotfiles repo. Prepared for the move to a new MacBook on 2026-11-23.
