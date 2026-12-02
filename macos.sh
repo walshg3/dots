@@ -45,8 +45,6 @@ put NSGlobalDomain NSTableViewDefaultSizeMode int 2             # medium sidebar
 put NSGlobalDomain AppleShowAllExtensions bool true
 put NSGlobalDomain AppleFontSmoothing int 1
 put com.apple.universalaccess reduceMotion bool false
-put com.apple.menuextra.clock Show24Hour bool true
-put com.apple.Siri StatusMenuVisible bool false
 
 ###############################################################################
 # Keyboard and text input
@@ -57,7 +55,6 @@ put NSGlobalDomain AppleKeyboardUIMode int 3                    # Tab moves thro
 put NSGlobalDomain NSAutomaticSpellingCorrectionEnabled bool false
 put NSGlobalDomain NSAutomaticCapitalizationEnabled bool true
 put NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled bool true
-put com.apple.HIToolbox AppleFnUsageType int 0                  # Globe key does nothing
 
 ###############################################################################
 # Trackpad
@@ -74,14 +71,11 @@ put NSGlobalDomain com.apple.swipescrolldirection bool false    # "natural" scro
 ###############################################################################
 put com.apple.dock orientation string left
 put com.apple.dock autohide bool true
-put com.apple.dock tilesize int 47
-put com.apple.dock magnification bool false
+put com.apple.dock tilesize int 41
 put com.apple.dock show-recents bool false
 put com.apple.dock minimize-to-application bool true
 put com.apple.dock mineffect string scale
 put com.apple.dock mru-spaces bool false                        # don't reorder Spaces (AeroSpace)
-put com.apple.dock expose-group-apps bool true                  # AeroSpace recommends this
-put com.apple.spaces spans-displays bool true                   # AeroSpace recommends this
 put com.apple.WindowManager GloballyEnabled bool false          # Stage Manager off
 # Hot corners: 1 none, 2 Mission Control, 4 Desktop, 12 Notification Center
 put com.apple.dock wvous-tl-corner int 2
@@ -104,7 +98,8 @@ put com.apple.finder _FXSortFoldersFirst bool true
 put com.apple.finder FXPreferredViewStyle string Nlsv           # list view
 put com.apple.finder FXDefaultSearchScope string SCcf           # search current folder
 put com.apple.finder FXEnableExtensionChangeWarning bool false
-put com.apple.finder NewWindowTarget string PfDo                # new windows open Downloads
+put com.apple.finder NewWindowTarget string PfLo                # new windows open Downloads
+put com.apple.finder NewWindowTargetPath string "file://$HOME/Downloads/"
 put com.apple.finder QuitMenuItem bool true
 put com.apple.finder CreateDesktop string false                 # no desktop icons
 put com.apple.finder ShowHardDrivesOnDesktop bool false
