@@ -1,0 +1,49 @@
+#!/bin/zsh -f
+
+fastfetch_bin=/opt/homebrew/bin/fastfetch
+if (( $# )) || [[ ! -t 1 ]]; then
+    exec "$fastfetch_bin" "$@"
+fi
+case ${TERM_PROGRAM:-} in
+    ghostty|rex) ;;
+    *) exec "$fastfetch_bin" ;;
+esac
+
+portrait_dir="${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch"
+portraits=("$portrait_dir"/*-portrait.png(N-.))
+if (( ! ${#portraits} )); then
+    exec "$fastfetch_bin"
+fi
+
+state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/fastfetch"
+state_file="$state_dir/last-portrait"
+lock_file="$state_dir/rotation.lock"
+if ! mkdir -p -- "$state_dir" || ! zmodload zsh/system ||
+    ! { : >> "$lock_file"; } || ! zsystem flock -t 2 -f lock_fd "$lock_file"; then
+    exec "$fastfetch_bin"
+fi
+
+last_portrait=
+if [[ -r "$state_file" ]]; then
+    IFS= read -r last_portrait < "$state_file"
+fi
+portrait="${portraits[1]}"
+for (( index = 1; index < ${#portraits}; index++ )); do
+    if [[ "${portraits[index]:t}" == "$last_portrait" ]]; then
+        portrait="${portraits[index + 1]}"
+        break
+    fi
+done
+
+if next_state=$(mktemp "$state_file.XXXXXX"); then
+    if ! print -r -- "${portrait:t}" > "$next_state" || ! mv -f -- "$next_state" "$state_file"; then
+        rm -f -- "$next_state"
+    fi
+fi
+zsystem flock -u "$lock_fd"
+
+# Inset the image within the first row to match the top of the title glyphs.
+setopt pipefail
+"$fastfetch_bin" --pipe false --logo-type kitty-direct --logo "$portrait" \
+    --logo-width 30 --logo-height 22 --logo-padding-right 3 |
+    /usr/bin/perl -pe 's/\e_G(a=T,[^;]*);/\e_G$1,Y=6;/'

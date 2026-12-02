@@ -2,6 +2,12 @@
 
 Personal dotfiles for this Mac. Private.
 
+AeroSpace, borders, Ghostty, LazyVim and the rest, with the [SketchyBar Islands](https://github.com/walshg3/sketchybar-islands) bar on top:
+
+![workspace 1](https://raw.githubusercontent.com/walshg3/sketchybar-islands/main/screenshots/desktop-workspace-1.png)
+![workspace 5, T3 Code](https://raw.githubusercontent.com/walshg3/sketchybar-islands/main/screenshots/desktop-workspace-5-t3code.png)
+![workspace T, Ghostty](https://raw.githubusercontent.com/walshg3/sketchybar-islands/main/screenshots/desktop-workspace-t-ghostty.png)
+
 ## Layout
 
 `home/` mirrors `$HOME`. `./link.sh` symlinks each item into place and is safe to re-run. It skips anything that already exists as a real file or folder; `FORCE=1 ./link.sh` renames those to `<name>.pre-dots` and links anyway.
