@@ -16,9 +16,12 @@ items=(
   .config/herdr/config.toml .config/lazygit/config.yml .config/gh/config.yml
   .config/cava/config .claude/settings.json .claude/statusline-command.sh
   .claude/CLAUDE.md .claude/hooks/block-broad-kill.py .codex/hooks.json
-  .local/bin/helper .local/bin/tmux-reap .local/bin/prune-detached-tmux
+  .local/bin/helper .local/bin/tmux-reap .local/bin/prune-detached-tmux .local/bin/fastfetch
   .local/bin/terminal-notmux .local/bin/notmux.command .local/bin/color-tests
 )
+for portrait in "$repo"/home/.config/fastfetch/*-portrait.png; do
+  [ -f "$portrait" ] && items+=("${portrait#"$repo/home/"}")
+done
 for rel in "${items[@]}"; do
   src="$repo/home/$rel"; dst="$HOME/$rel"
   if [ -e "$dst" ] && [ ! -L "$dst" ]; then

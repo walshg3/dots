@@ -130,3 +130,10 @@ export PATH="$HOME/.grok/bin:$PATH"
 
 # Added by Antigravity CLI installer
 export PATH="/Users/gregwalsh/.local/bin:$PATH"
+
+# Show Fastfetch once per terminal, before the first prompt.
+if [[ -t 0 && -t 1 && -z "${ZSH_EXECUTION_STRING:-}" && -n "$TTY" \
+      && "$TTY" != "${DOTS_FASTFETCH_TTY:-}" && -x /opt/homebrew/bin/fastfetch ]]; then
+  export DOTS_FASTFETCH_TTY="$TTY"
+  fastfetch
+fi
