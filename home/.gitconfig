@@ -113,7 +113,6 @@
 [user]
 	email = gregwalsh96@gmail.com
 	name = walshg3
-	signingkey = /Users/gregwalsh/.ssh/signing_key.pub
 [gpg]
 	format = ssh
 [gpg "ssh"]

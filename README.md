@@ -30,7 +30,7 @@ Where a tool keeps state next to its config (herdr, lazygit, gh, btop), only the
 
 ## New Mac runbook
 
-Create the new Mac's account with the short name `gregwalsh`: `.gitconfig` points `user.signingkey` at a key in `/Users/gregwalsh/.ssh/`.
+Create the new Mac's account with the short name `gregwalsh`: `.zshrc` uses absolute paths under `/Users/gregwalsh`.
 
 1. Sign in to iCloud and the App Store (the Brewfile installs `mas` apps).
 2. Copy the private files listed below from the old Mac.
@@ -53,6 +53,7 @@ Create the new Mac's account with the short name `gregwalsh`: `.gitconfig` point
 Not in the repo on purpose. AirDrop or an encrypted disk, never a commit.
 
 - `~/.ssh/` (keys, `config`, `allowed_signers`). Then `chmod 700 ~/.ssh && chmod 600 ~/.ssh/id_*` (leave `.pub` files readable).
+- `~/.gitconfig.signing`: sets `user.signingkey` to the public key git signs commits with. The tracked `.gitconfig` includes it, so commits fail until it is in place.
 - `~/.zshenv.local`: tokens and machine-only env, sourced by `.zshenv`.
 - `~/.config/secrets/`
 - `~/.wakatime.cfg`
