@@ -52,7 +52,7 @@ Create the new Mac's account with the short name `gregwalsh`: `.gitconfig` point
 
 Not in the repo on purpose. AirDrop or an encrypted disk, never a commit.
 
-- `~/.ssh/` (keys, `config`, `allowed_signers`). `.gitconfig` signs every commit with `~/.ssh/signing_key.pub`, so commits fail until this is in place. Then `chmod 700 ~/.ssh && chmod 600 ~/.ssh/id_*` (leave `.pub` files readable).
+- `~/.ssh/` (keys, `config`, `allowed_signers`). Then `chmod 700 ~/.ssh && chmod 600 ~/.ssh/id_*` (leave `.pub` files readable).
 - `~/.zshenv.local`: tokens and machine-only env, sourced by `.zshenv`.
 - `~/.config/secrets/`
 - `~/.wakatime.cfg`
