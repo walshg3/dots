@@ -1,6 +1,6 @@
 # dots
 
-My macOS dotfiles. Paths and the runbook assume my own account (`gregwalsh`), so read before running anything; the configs themselves are free to borrow.
+My macOS dotfiles.
 
 AeroSpace, borders, Ghostty, LazyVim and the rest, with the [SketchyBar Islands](https://github.com/walshg3/sketchybar-islands) bar on top:
 
