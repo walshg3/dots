@@ -11,7 +11,7 @@ items=(
   .gitconfig .gitconfig.functions .gitignore_global .config/git/ignore
   .Brewfile .hammerspoon .tmux.conf .chromaterm.yml
   .config/aerospace .config/ghostty/config .config/starship.toml .config/grc.zsh
-  .config/nvim .config/btop/btop.conf .config/fastfetch/config.conf
+  .config/nvim .config/btop/btop.conf .config/fastfetch/config.conf .config/fastfetch/config.jsonc
   .config/cmux/cmux.json .config/cmux/settings.json .config/rex/init.lua
   .config/herdr/config.toml .config/lazygit/config.yml .config/gh/config.yml
   .config/cava/config .claude/settings.json .claude/statusline-command.sh
