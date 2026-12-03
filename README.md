@@ -30,7 +30,7 @@ Where a tool keeps state next to its config (herdr, lazygit, gh, btop), only the
 
 ## New Mac runbook
 
-Create the new Mac's account with the short name `gregwalsh`: `.gitconfig` points `user.signingkey` at `/Users/gregwalsh/.ssh/signing_key.pub`.
+Create the new Mac's account with the short name `gregwalsh`: `.gitconfig` points `user.signingkey` at a key in `/Users/gregwalsh/.ssh/`.
 
 1. Sign in to iCloud and the App Store (the Brewfile installs `mas` apps).
 2. Copy the private files listed below from the old Mac.
