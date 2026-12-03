@@ -42,8 +42,8 @@ if next_state=$(mktemp "$state_file.XXXXXX"); then
 fi
 zsystem flock -u "$lock_fd"
 
-# Inset the image within the first row to match the top of the title glyphs.
+# Inset the image within the first row for a little breathing room above it.
 setopt pipefail
 "$fastfetch_bin" --pipe false --logo-type kitty-direct --logo "$portrait" \
     --logo-width 30 --logo-height 22 --logo-padding-right 3 |
-    /usr/bin/perl -pe 's/\e_G(a=T,[^;]*);/\e_G$1,Y=6;/'
+    /usr/bin/perl -pe 's/\e_G(a=T,[^;]*);/\e_G$1,Y=12;/'

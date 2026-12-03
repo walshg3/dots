@@ -1,0 +1,53 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "modules": [
+    {
+      "type": "title",
+      "format": "{#1;38;2;250;179;135}{user-name}{#1;38;2;205;214;244}@{host-name}{#}"
+    },
+    "separator",
+    "os",
+    "host",
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",
+    {
+      "type": "display",
+      "key": "Display",
+      "format": "{?inch}{inch}″ · {?}{width}×{height}{?refresh-rate} · {refresh-rate} Hz{?}"
+    },
+    "de",
+    {
+      "type": "wm",
+      "format": "lua:local wm = ...; local plugin = wm.pluginName or ''; return plugin:match('^AeroSpace') or (plugin ~= '' and plugin or wm.prettyName)"
+    },
+    "wmtheme",
+    "theme",
+    "icons",
+    "font",
+    "cursor",
+    "terminal",
+    "terminalfont",
+    "cpu",
+    "gpu",
+    "memory",
+    "swap",
+    {
+      "type": "disk",
+      "key": "lua:local disk = ...; return disk.mountpoint == '/' and 'Storage' or 'Disk (' .. disk.mountpoint .. ')'",
+      "format": "{size-used} / {size-total} ({size-percentage})"
+    },
+    "localip",
+    "battery",
+    "poweradapter",
+    "locale",
+    "break",
+    "colors"
+  ],
+  "display": {
+    "color": {
+      "keys": "#cba6f7"
+    }
+  }
+}
