@@ -1,6 +1,6 @@
 # dots
 
-Personal dotfiles for this Mac. Private.
+My macOS dotfiles. Paths and the runbook assume my own account (`gregwalsh`), so read before running anything; the configs themselves are free to borrow.
 
 AeroSpace, borders, Ghostty, LazyVim and the rest, with the [SketchyBar Islands](https://github.com/walshg3/sketchybar-islands) bar on top:
 
@@ -21,9 +21,9 @@ Tracked:
 - Shell: `.zshrc`, `.zshenv`, `.aliases`, `.zsh/catppuccin_*` (syntax-highlighting themes), `.config/grc.zsh`, `.config/starship.toml`, `.tmux.conf`, `.chromaterm.yml`
 - Git: `.gitconfig`, `.gitconfig.functions`, `.gitignore_global`, `.config/git/ignore`
 - Desktop: `.hammerspoon/`, `.config/aerospace/`, `.config/ghostty/config`, `.config/cmux/`, `.config/rex/init.lua`
-- Tools: `.config/nvim/` (LazyVim), `.config/btop/btop.conf`, `.config/fastfetch/config.conf`, `.config/herdr/config.toml`, `.config/lazygit/config.yml`, `.config/gh/config.yml`, `.config/cava/config`
+- Tools: `.config/nvim/` (LazyVim), `.config/btop/btop.conf`, `.config/fastfetch/` (config and the portraits `.local/bin/fastfetch` rotates through), `.config/herdr/config.toml`, `.config/lazygit/config.yml`, `.config/gh/config.yml`, `.config/cava/config`
 - Agents: `.claude/settings.json`, `.claude/CLAUDE.md`, `.claude/statusline-command.sh`, `.claude/hooks/block-broad-kill.py` (Claude Code), `.codex/hooks.json` (Codex hooks; both agents' hooks feed the SketchyBar agent indicator)
-- Scripts: `.local/bin/helper`, `tmux-reap`, `prune-detached-tmux`, `terminal-notmux`, `notmux.command`, `color-tests/`
+- Scripts: `.local/bin/helper`, `tmux-reap`, `prune-detached-tmux`, `terminal-notmux`, `notmux.command`, `fastfetch`, `color-tests/`
 - Packages: `.Brewfile` (formulae, casks, Mac App Store apps, VS Code extensions)
 
 Where a tool keeps state next to its config (herdr, lazygit, gh, btop), only the config file is linked.
@@ -34,7 +34,7 @@ Create the new Mac's account with the short name `gregwalsh`: `.gitconfig` point
 
 1. Sign in to iCloud and the App Store (the Brewfile installs `mas` apps).
 2. Copy the private files listed below from the old Mac.
-3. Install the tools needed to clone this private repo. GitHub has no SSH auth key for this Mac's keys (the ed25519 key is a signing key), so clone over HTTPS with gh:
+3. Install the tools and clone over HTTPS with gh (the ed25519 key is a signing key, not a GitHub auth key; signing in with gh also sets up git pushes):
    ```sh
    xcode-select --install          # wait for it to finish
    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
