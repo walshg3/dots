@@ -30,11 +30,11 @@ Where a tool keeps state next to its config (herdr, lazygit, gh, btop), only the
 
 ## New Mac runbook
 
-Create the new Mac's account with the short name `gregwalsh`: `.gitconfig` points `user.signingkey` at `/Users/gregwalsh/.ssh/id_ed25519.pub`.
+Create the new Mac's account with the short name `gregwalsh`: `.gitconfig` points `user.signingkey` at a key in `/Users/gregwalsh/.ssh/`.
 
 1. Sign in to iCloud and the App Store (the Brewfile installs `mas` apps).
 2. Copy the private files listed below from the old Mac.
-3. Install the tools and clone over HTTPS with gh (the ed25519 key is a signing key, not a GitHub auth key; signing in with gh also sets up git pushes):
+3. Install the tools and clone over HTTPS with gh (the SSH key is a signing key, not a GitHub auth key; signing in with gh also sets up git pushes):
    ```sh
    xcode-select --install          # wait for it to finish
    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
