@@ -4,9 +4,9 @@ My macOS dotfiles.
 
 AeroSpace, borders, Ghostty, LazyVim and the rest, with the [SketchyBar Islands](https://github.com/walshg3/sketchybar-islands) bar on top:
 
-![workspace 1, Hermes Agent Desktop](https://raw.githubusercontent.com/walshg3/sketchybar-islands/main/screenshots/desktop-workspace-1.png)
-![workspace 5, T3 Code](https://raw.githubusercontent.com/walshg3/sketchybar-islands/main/screenshots/desktop-workspace-5-t3code.png)
-![workspace T, Ghostty](https://raw.githubusercontent.com/walshg3/sketchybar-islands/main/screenshots/desktop-workspace-t-ghostty.png)
+![workspace 1, Hermes Agent Desktop](screenshots/desktop-workspace-1.png)
+![workspace 5, T3 Code](screenshots/desktop-workspace-5-t3code.png)
+![workspace T, Ghostty](screenshots/desktop-workspace-t-ghostty.png)
 
 ## Layout
 
