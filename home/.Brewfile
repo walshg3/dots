@@ -1,4 +1,5 @@
 tap "anomalyco/tap", trusted: true
+tap "antoniorodr/memo"
 tap "arthurk/virt-manager"
 tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git"
 tap "bramstein/webfonttools", trusted: true
@@ -55,8 +56,6 @@ brew "bash-language-server"
 brew "bat"
 # Generate compilation database for clang tooling
 brew "bear"
-# C/C++ and Java libraries for Unicode and globalization
-brew "icu4c@76"
 # Remove large files or passwords from Git history like git-filter-branch
 brew "bfg"
 # GNU binary tools for native development
@@ -71,8 +70,6 @@ brew "blueutil"
 brew "boost"
 # Yet another cross-platform graphical process/system monitor
 brew "bottom"
-# Fish completion for brew-cask
-brew "brew-cask-completion"
 # Change macOS display brightness from the command-line
 brew "brightness"
 # Resource monitor. C++ version and continuation of bashtop and bpytop
@@ -98,7 +95,7 @@ brew "cifer"
 # Formatting tools for C, C++, Obj-C, Java, JavaScript, TypeScript
 brew "clang-format"
 # Cloudflare Tunnel client (formerly Argo Tunnel)
-brew "cloudflared", link: false
+brew "cloudflared"
 # C library for the Public Suffix List
 brew "libpsl"
 # Get a file from an HTTP, HTTPS or FTP server
@@ -111,8 +108,6 @@ brew "deno"
 brew "dex2jar"
 # TCP over DNS tunnel
 brew "dns2tcp"
-# Command-line DNS client
-brew "dog"
 # TUI todo manager
 brew "dooit"
 # .NET Core
@@ -181,6 +176,8 @@ brew "gnu-sed"
 brew "gnupg"
 # Package compiler and linker metadata toolkit
 brew "pkgconf"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
 # Generate introspection data for GObject libraries
 brew "gobject-introspection"
 # Tool to convert a Wallpaper's color scheme / palette
@@ -233,8 +230,6 @@ brew "libfido2"
 brew "libosinfo"
 # Postgres C API library
 brew "libpq", link: true
-# HTTP client/server library for GNOME
-brew "libsoup@2"
 # C virtualization API
 brew "libvirt", restart_service: :changed
 # GNOME XML library
@@ -311,8 +306,6 @@ brew "pv"
 brew "python@3.10"
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.12"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.9"
 # Generic machine emulator and virtualizer
 brew "qemu"
 # Cross-platform application and UI framework
@@ -343,8 +336,6 @@ brew "speedtest-cli"
 brew "spice-gtk"
 # Command-line tool to customize Spotify client
 brew "spicetify-cli", link: false
-# Terminal-based client for Spotify
-brew "spotify-tui"
 # Language Server for SQL
 brew "sql-language-server"
 # Add a public key to a remote machine's authorized_keys file
@@ -365,8 +356,6 @@ brew "telnet"
 brew "the_silver_searcher"
 # Programmatically correct mistyped console commands
 brew "thefuck"
-# Simplified and community-driven man pages
-brew "tldr"
 # Terminal multiplexer
 brew "tmux"
 # Upgrade all the things
@@ -395,8 +384,6 @@ brew "wireguard-go"
 brew "wtfutil"
 # Access X11 clipboards from the command-line
 brew "xclip"
-# Format XML documents
-brew "xmlformat"
 # PDF viewer
 brew "xpdf", link: false
 # Yet Another Dotfiles Manager
@@ -405,8 +392,6 @@ brew "yadm"
 brew "yaml-language-server"
 # Blazing fast terminal file manager written in Rust, based on async I/O
 brew "yazi"
-# Download YouTube videos from the command-line
-brew "youtube-dl"
 # New zlib (gzip, deflate) compatible compressor
 brew "zopfli"
 # Shell extension to navigate your filesystem faster
@@ -419,6 +404,10 @@ brew "zsh-completions"
 brew "zsh-syntax-highlighting"
 # The AI coding agent built for the terminal.
 brew "anomalyco/tap/opencode", trusted: true
+# CLI app to manage your Apple Notes and Apple reminders
+brew "antoniorodr/memo/memo", trusted: true
+# Fast CLI for Apple Reminders
+brew "steipete/tap/remindctl"
 # Command-line interface for 1Password
 cask "1password-cli"
 cask "nikitabobko/tap/aerospace"
@@ -462,11 +451,8 @@ cask "ghostty"
 cask "google-chrome"
 # Client for the Google Drive storage service
 cask "google-drive"
-cask "grammarly"
 # Desktop automation application
 cask "hammerspoon"
-# Vector graphics editor
-cask "inkscape"
 # Terminal emulator as alternative to Apple's Terminal app
 cask "iterm2"
 # Custom Discord client
@@ -501,6 +487,8 @@ cask "spotify"
 cask "stats"
 # Minimal GUI for AI code agents
 cask "t3-code"
+# Minimal GUI for AI code agents
+cask "t3-code@nightly"
 # Remote access and connectivity software focused on security
 cask "teamviewer"
 # Customizable email client
@@ -520,14 +508,14 @@ cask "zen"
 mas "Bitwarden", id: 1352778147
 mas "GarageBand", id: 682658836
 mas "Goodnotes", id: 1444383602
+mas "iMovie", id: 408981434
 mas "Infuse", id: 1136220934
-mas "iStat Menus", id: 1319778037
 mas "Keka", id: 470158793
-mas "Keynote", id: 409183694
+mas "Keynote", id: 361285480
 mas "Kindle", id: 302584613
 mas "Magnet", id: 441258766
-mas "Numbers", id: 409203825
-mas "Pages", id: 409201541
+mas "Numbers", id: 361304891
+mas "Pages", id: 361309726
 mas "Playlisty for Apple Music", id: 1459275972
 mas "Prime Video", id: 545519333
 mas "Pure Paste", id: 1611378436
@@ -609,7 +597,6 @@ vscode "rlivings39.fzf-quick-open"
 vscode "rsolano.pandoc-markdown"
 vscode "samuelcolvin.jinjahtml"
 vscode "shd101wyy.markdown-preview-enhanced"
-vscode "stkb.rewrap"
 vscode "tobias-z.vscode-harpoon"
 vscode "tomoki1207.pdf"
 vscode "tomrijndorp.find-it-faster"
@@ -621,7 +608,6 @@ vscode "vscjava.vscode-java-dependency"
 vscode "vscjava.vscode-java-pack"
 vscode "vscjava.vscode-java-test"
 vscode "vscjava.vscode-maven"
-vscode "wakatime.vscode-wakatime"
 vscode "wholroyd.jinja"
 vscode "xshrim.txt-syntax"
 vscode "yzhang.markdown-all-in-one"
@@ -633,4 +619,3 @@ brew "felixkratz/formulae/sketchybar", trusted: true
 brew "felixkratz/formulae/borders", trusted: true
 brew "joncrangle/tap/sketchybar-system-stats"
 brew "bramstein/webfonttools/sfnt2woff"
-brew "bramstein/webfonttools/sfnt2woff-zopfli"
