@@ -72,5 +72,5 @@ brew services start sketchybar >/dev/null 2>&1 || echo "could not start the sket
 
 step "Done"
 cat <<'MSG'
-Next: follow "After bootstrap" in README.md (secrets, SSH keys, app permissions).
+Next: finish step 4 of the New Mac runbook in README.md (SbarLua and the app font), then run ./macos.sh and follow "After bootstrap".
 MSG
