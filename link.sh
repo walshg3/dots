@@ -4,7 +4,7 @@
 set -euo pipefail
 repo="$(cd "$(dirname "$0")" && pwd)"
 items=(
-  AGENTS.md .aliases .zshenv .zshrc .zsh/catppuccin_mocha-zsh-syntax-highlighting.zsh
+  .aliases .zshenv .zshrc .zsh/catppuccin_mocha-zsh-syntax-highlighting.zsh
   .zsh/catppuccin_frappe-zsh-syntax-highlighting.zsh
   .zsh/catppuccin_latte-zsh-syntax-highlighting.zsh
   .zsh/catppuccin_macchiato-zsh-syntax-highlighting.zsh
@@ -15,7 +15,7 @@ items=(
   .config/cmux/cmux.json .config/cmux/settings.json .config/rex/init.lua
   .config/herdr/config.toml .config/lazygit/config.yml .config/gh/config.yml
   .config/cava/config .claude/settings.json .claude/statusline-command.sh
-  .claude/CLAUDE.md .claude/hooks/block-broad-kill.py .codex/hooks.json .codex/AGENTS.md
+  .claude/hooks/block-broad-kill.py .codex/hooks.json
   .local/bin/helper .local/bin/tmux-reap .local/bin/prune-detached-tmux .local/bin/fastfetch
   .local/bin/terminal-notmux .local/bin/notmux.command .local/bin/color-tests
 )
