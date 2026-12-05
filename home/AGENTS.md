@@ -43,6 +43,10 @@ The rest of this document is meant to help you navigate the codebase and make ch
   thread; it emails the client. Post notes as a new top-level comment.
 - If a rule here fights the task in front of you, say so loudly and get a human sign-off before breaking it.
 
+## GitHub
+- Open PRs with the local `gh` CLI as `walshg3` unless the project's
+  instructions allow another account.
+
 ## Hermes
 - To pass something to Hermes, message it directly and report its reply; a note
   alone is not enough: `ssh claw`, then `hermes chat --query-file <file> -Q`.
