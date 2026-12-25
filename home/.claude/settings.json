@@ -48,15 +48,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/bin/sh -c 'f=\"$HOME/git/agent-skills/config/reply-checklist.md\"; [ -f \"$f\" ] || exit 0; cat \"$f\"'",
-            "timeout": 5
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
             "command": "/bin/sh -c 'f=\"$HOME/.config/sketchybar/helpers/agent_status.sh\"; [ -x \"$f\" ] || exit 0; \"$f\" claude UserPromptSubmit >/dev/null 2>&1 || true'",
             "timeout": 3
           }
