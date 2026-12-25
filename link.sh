@@ -15,7 +15,7 @@ items=(
   .config/cmux/cmux.json .config/cmux/settings.json .config/rex/init.lua
   .config/herdr/config.toml .config/lazygit/config.yml .config/gh/config.yml
   .config/cava/config .claude/settings.json .claude/statusline-command.sh
-  .claude/hooks/block-broad-kill.py .codex/hooks.json
+  .claude/hooks/block-broad-kill.py .claude/hooks/shell-env.sh .codex/hooks.json
   .local/bin/helper .local/bin/tmux-reap .local/bin/prune-detached-tmux .local/bin/fastfetch
   .local/bin/terminal-notmux .local/bin/notmux.command .local/bin/color-tests
 )

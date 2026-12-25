@@ -6,6 +6,15 @@
         "hooks": [
           {
             "type": "command",
+            "command": "/bin/sh -c 'f=\"$HOME/.claude/hooks/shell-env.sh\"; [ -f \"$f\" ] || exit 0; exec /bin/sh \"$f\"'",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
             "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
             "timeout": 5
           }
@@ -35,6 +44,15 @@
       }
     ],
     "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'f=\"$HOME/git/agent-skills/config/reply-checklist.md\"; [ -f \"$f\" ] || exit 0; cat \"$f\"'",
+            "timeout": 5
+          }
+        ]
+      },
       {
         "hooks": [
           {
